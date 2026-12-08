@@ -24,6 +24,11 @@ go-programs/
 │       ├── sum_of_digits.go        # Sum of digits calculation using iterative and recursive approaches
 │       └── swap_numbers.go         # Swap two numbers using tuple assignment, arithmetic, and XOR
 ├── go.mod
+├── lru-cache/
+│   ├── example/
+│   │   └── main.go                 # Example usage of the LRU cache
+│   ├── lru_cache.go                # Thread-safe LRU cache (hash map + doubly linked list)
+│   └── lru_cache_test.go           # Unit tests and benchmarks
 └── README.md
 ```
 
@@ -48,6 +53,12 @@ go-programs/
 | [`sum_of_digits.go`](basics-programs/01_basic_programs/sum_of_digits.go) | Calculates the sum of digits of an integer | Modulo arithmetic, Digit extraction, Recursion vs Iteration |
 | [`count_digits.go`](basics-programs/01_basic_programs/count_digits.go) | Counts the number of digits in an integer | Integer division, Logarithmic complexity, Recursion vs Iteration |
 | [`multiplication_table.go`](basics-programs/01_basic_programs/multiplication_table.go) | Prints the multiplication table of a number | Loops, Formatted printing, Arithmetic operations |
+
+### 02. Data Structures & Caching
+
+| Program | Description | Key Concepts |
+|---|---|---|
+| [`lru_cache.go`](lru-cache/lru_cache.go) | Thread-safe Least Recently Used (LRU) cache | Hash map + Doubly linked list, Sentinel nodes, O(1) Get/Put, `sync.Mutex` |
 
 ---
 
@@ -92,4 +103,10 @@ go run basics-programs/01_basic_programs/count_digits.go
 
 # Run multiplication table
 go run basics-programs/01_basic_programs/multiplication_table.go
+
+# Run LRU cache example
+go run ./lru-cache/example/main.go
+
+# Run LRU cache tests
+go test -race -v ./lru-cache/...
 ```
